@@ -1,0 +1,516 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+    height: 100vh;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Верхняя панель */
+#top-panel {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+}
+
+.resource-display {
+    display: flex;
+    gap: 25px;
+}
+
+.resource {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.resource .icon {
+    font-size: 20px;
+}
+
+.player-info {
+    display: flex;
+    gap: 20px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Основная игровая область */
+#main-game {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+#game-board {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#base-canvas {
+    background: linear-gradient(135deg, #4a7c59 0%, #6b9b7f 100%);
+    border: 4px solid #2c4a3a;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    cursor: crosshair;
+}
+
+/* Боковая панель */
+#side-panel {
+    width: 320px;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    box-shadow: -4px 0 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.panel-tabs {
+    display: flex;
+    background: #1a252f;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px;
+    background: transparent;
+    border: none;
+    color: #95a5a6;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+.tab-btn.active {
+    color: white;
+    border-bottom-color: #3498db;
+    background: rgba(52, 152, 219, 0.1);
+}
+
+.panel-content {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.panel-content.active {
+    display: block;
+}
+
+.panel-content h3 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+.panel-content h4 {
+    color: #ecf0f1;
+    margin: 15px 0 10px;
+    font-size: 14px;
+}
+
+/* Список зданий */
+.building-list, .unit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.building-item, .unit-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.building-item:hover, .unit-item:hover {
+    background: rgba(52, 152, 219, 0.2);
+    border-color: #3498db;
+    transform: translateX(5px);
+}
+
+.building-item.selected {
+    background: rgba(46, 204, 113, 0.3);
+    border-color: #2ecc71;
+}
+
+.building-icon, .unit-icon {
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.building-info, .unit-info {
+    flex: 1;
+}
+
+.building-name, .unit-name {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.building-cost, .unit-cost {
+    color: #f39c12;
+    font-size: 13px;
+}
+
+.unit-stats {
+    color: #95a5a6;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.train-btn {
+    padding: 8px 15px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.train-btn:hover {
+    background: #2ecc71;
+    transform: scale(1.05);
+}
+
+.train-btn:active {
+    transform: scale(0.95);
+}
+
+/* Армия */
+.army-composition {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+#army-display {
+    color: white;
+    margin-top: 10px;
+}
+
+#army-display div {
+    padding: 5px 0;
+    font-size: 14px;
+}
+
+/* Панель атаки */
+.action-btn {
+    width: 100%;
+    padding: 12px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+.action-btn:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.action-btn.success {
+    background: #27ae60;
+}
+
+.action-btn.success:hover {
+    background: #2ecc71;
+}
+
+.action-btn.danger {
+    background: #e74c3c;
+}
+
+.action-btn.danger:hover {
+    background: #c0392b;
+}
+
+.opponent-details {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    color: white;
+}
+
+.opponent-details p {
+    margin: 8px 0;
+}
+
+.attack-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Модальные окна */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    margin: 10% auto;
+    padding: 30px;
+    border: 3px solid #3498db;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content h3 {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 24px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover,
+.close:focus {
+    color: white;
+}
+
+#modal-building-info {
+    color: white;
+    margin: 20px 0;
+}
+
+#modal-building-info p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Окно боя */
+.battle-content {
+    max-width: 750px;
+}
+
+#battle-canvas {
+    background: linear-gradient(135deg, #4a7c59 0%, #6b9b7f 100%);
+    border: 3px solid #2c4a3a;
+    border-radius: 8px;
+    margin: 15px 0;
+    display: block;
+}
+
+#battle-controls {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.deploy-unit {
+    flex: 1;
+    padding: 12px;
+    background: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.deploy-unit:hover:not(:disabled) {
+    background: #2ecc71;
+    transform: translateY(-2px);
+}
+
+.deploy-unit:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.deploy-unit.selected {
+    background: #f39c12;
+    box-shadow: 0 0 15px rgba(243, 156, 18, 0.5);
+}
+
+#battle-status {
+    display: flex;
+    justify-content: space-around;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+/* Уведомления */
+#notification-container {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    background: rgba(44, 62, 80, 0.95);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    border-left: 4px solid #3498db;
+    animation: slideIn 0.3s ease-out;
+    max-width: 300px;
+}
+
+.notification.success {
+    border-left-color: #2ecc71;
+}
+
+.notification.error {
+    border-left-color: #e74c3c;
+}
+
+.notification.warning {
+    border-left-color: #f39c12;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(52, 152, 219, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(52, 152, 219, 0.8);
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    #side-panel {
+        width: 280px;
+    }
+    
+    #base-canvas {
+        width: 600px;
+        height: 450px;
+    }
+}
+
+@media (max-width: 768px) {
+    #main-game {
+        flex-direction: column;
+    }
+    
+    #side-panel {
+        width: 100%;
+        height: 250px;
+    }
+    
+    #base-canvas {
+        width: 100%;
+        max-width: 500px;
+        height: 375px;
+    }
+}

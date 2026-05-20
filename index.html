@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash of Villages - Стратегическая игра</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Верхняя панель с ресурсами -->
+        <div id="top-panel">
+            <div class="resource-display">
+                <div class="resource gold">
+                    <span class="icon">💰</span>
+                    <span id="gold-amount">1000</span>
+                </div>
+                <div class="resource elixir">
+                    <span class="icon">⚗️</span>
+                    <span id="elixir-amount">1000</span>
+                </div>
+                <div class="resource gems">
+                    <span class="icon">💎</span>
+                    <span id="gems-amount">50</span>
+                </div>
+            </div>
+            <div class="player-info">
+                <span>Уровень: <span id="player-level">1</span></span>
+                <span>👤 <span id="player-name">Игрок</span></span>
+            </div>
+        </div>
+
+        <!-- Главная игровая область -->
+        <div id="main-game">
+            <!-- Игровое поле (база) -->
+            <div id="game-board">
+                <canvas id="base-canvas" width="800" height="600"></canvas>
+            </div>
+
+            <!-- Боковая панель -->
+            <div id="side-panel">
+                <div class="panel-tabs">
+                    <button class="tab-btn active" data-tab="buildings">🏰 Здания</button>
+                    <button class="tab-btn" data-tab="army">⚔️ Армия</button>
+                    <button class="tab-btn" data-tab="attack">🎯 Атака</button>
+                </div>
+
+                <!-- Панель зданий -->
+                <div id="buildings-panel" class="panel-content active">
+                    <h3>Постройки</h3>
+                    <div class="building-list">
+                        <div class="building-item" data-building="townhall">
+                            <div class="building-icon">🏛️</div>
+                            <div class="building-info">
+                                <div class="building-name">Ратуша</div>
+                                <div class="building-cost">💰 1000</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="goldmine">
+                            <div class="building-icon">⛏️</div>
+                            <div class="building-info">
+                                <div class="building-name">Золотой рудник</div>
+                                <div class="building-cost">💰 150</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="elixircollector">
+                            <div class="building-icon">🧪</div>
+                            <div class="building-info">
+                                <div class="building-name">Сборщик эликсира</div>
+                                <div class="building-cost">💰 200</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="barracks">
+                            <div class="building-icon">🏕️</div>
+                            <div class="building-info">
+                                <div class="building-name">Казарма</div>
+                                <div class="building-cost">💰 250</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="cannon">
+                            <div class="building-icon">🔫</div>
+                            <div class="building-info">
+                                <div class="building-name">Пушка</div>
+                                <div class="building-cost">💰 300</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="archertower">
+                            <div class="building-icon">🏹</div>
+                            <div class="building-info">
+                                <div class="building-name">Башня лучников</div>
+                                <div class="building-cost">💰 400</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="wall">
+                            <div class="building-icon">🧱</div>
+                            <div class="building-info">
+                                <div class="building-name">Стена</div>
+                                <div class="building-cost">💰 50</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="goldstorage">
+                            <div class="building-icon">🏦</div>
+                            <div class="building-info">
+                                <div class="building-name">Хранилище золота</div>
+                                <div class="building-cost">💰 300</div>
+                            </div>
+                        </div>
+                        <div class="building-item" data-building="elixirstorage">
+                            <div class="building-icon">🛢️</div>
+                            <div class="building-info">
+                                <div class="building-name">Хранилище эликсира</div>
+                                <div class="building-cost">💰 300</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Панель армии -->
+                <div id="army-panel" class="panel-content">
+                    <h3>Обучение войск</h3>
+                    <div class="unit-list">
+                        <div class="unit-item" data-unit="barbarian">
+                            <div class="unit-icon">🗡️</div>
+                            <div class="unit-info">
+                                <div class="unit-name">Варвар</div>
+                                <div class="unit-cost">⚗️ 25</div>
+                                <div class="unit-stats">💪 20 | 🛡️ 50</div>
+                            </div>
+                            <button class="train-btn">Обучить</button>
+                        </div>
+                        <div class="unit-item" data-unit="archer">
+                            <div class="unit-icon">🏹</div>
+                            <div class="unit-info">
+                                <div class="unit-name">Лучник</div>
+                                <div class="unit-cost">⚗️ 30</div>
+                                <div class="unit-stats">💪 15 | 🛡️ 30</div>
+                            </div>
+                            <button class="train-btn">Обучить</button>
+                        </div>
+                        <div class="unit-item" data-unit="giant">
+                            <div class="unit-icon">🧌</div>
+                            <div class="unit-info">
+                                <div class="unit-name">Гигант</div>
+                                <div class="unit-cost">⚗️ 100</div>
+                                <div class="unit-stats">💪 40 | 🛡️ 200</div>
+                            </div>
+                            <button class="train-btn">Обучить</button>
+                        </div>
+                    </div>
+                    <div class="army-composition">
+                        <h4>Ваша армия:</h4>
+                        <div id="army-display">
+                            <div>🗡️ Варвары: <span id="barbarian-count">0</span></div>
+                            <div>🏹 Лучники: <span id="archer-count">0</span></div>
+                            <div>🧌 Гиганты: <span id="giant-count">0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Панель атаки -->
+                <div id="attack-panel" class="panel-content">
+                    <h3>Поиск противника</h3>
+                    <button id="find-opponent-btn" class="action-btn">🔍 Найти противника</button>
+                    <div id="opponent-info" style="display: none;">
+                        <h4>Найденный противник:</h4>
+                        <div class="opponent-details">
+                            <p>Уровень: <span id="opponent-level">1</span></p>
+                            <p>💰 Доступно золота: <span id="opponent-gold">500</span></p>
+                            <p>⚗️ Доступно эликсира: <span id="opponent-elixir">500</span></p>
+                        </div>
+                        <div class="attack-buttons">
+                            <button id="attack-btn" class="action-btn success">⚔️ Атаковать!</button>
+                            <button id="skip-btn" class="action-btn">Пропустить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальные окна -->
+        <div id="building-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="modal-building-name">Здание</h3>
+                <div id="modal-building-info">
+                    <p>Уровень: <span id="modal-level">1</span></p>
+                    <p>Производство: <span id="modal-production">-</span></p>
+                    <p>Здоровье: <span id="modal-health">100</span></p>
+                </div>
+                <div class="modal-actions">
+                    <button id="upgrade-btn" class="action-btn">⬆️ Улучшить</button>
+                    <button id="collect-btn" class="action-btn" style="display: none;">📥 Собрать</button>
+                    <button id="remove-btn" class="action-btn danger">🗑️ Удалить</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Окно боя -->
+        <div id="battle-modal" class="modal">
+            <div class="modal-content battle-content">
+                <h3>⚔️ Битва!</h3>
+                <canvas id="battle-canvas" width="700" height="500"></canvas>
+                <div id="battle-controls">
+                    <button class="deploy-unit" data-unit="barbarian">🗡️ Варвар (<span id="battle-barbarian">0</span>)</button>
+                    <button class="deploy-unit" data-unit="archer">🏹 Лучник (<span id="battle-archer">0</span>)</button>
+                    <button class="deploy-unit" data-unit="giant">🧌 Гигант (<span id="battle-giant">0</span>)</button>
+                </div>
+                <div id="battle-status">
+                    <div>Разрушено: <span id="destruction-percent">0</span>%</div>
+                    <div>⭐ Звезды: <span id="stars-earned">0</span>/3</div>
+                </div>
+                <button id="end-battle-btn" class="action-btn">Завершить бой</button>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div id="notification-container"></div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
